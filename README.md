@@ -1,2 +1,2 @@
-# birthday-card-generator
-AI-powered birthday card message generator
+# goodday-card-generator
+AI-powered good day card message generator
