@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Birthday Card Generator</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            max-width: 800px;
+            width: 100%;
+            padding: 40px;
+        }
+
+        h1 {
+            color: #667eea;
+            text-align: center;
+            margin-bottom: 10px;
+            font-size: 2.5em;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 30px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #333;
+            font-weight: 600;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        button {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s;
+            margin-top: 10px;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        .result-card {
+            margin-top: 30px;
+            padding: 30px;
+            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+            border-radius: 15px;
+            display: none;
+            animation: slideIn 0.5s ease-out;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .message {
+            font-size: 18px;
+            line-height: 1.8;
+            color: #333;
+            text-align: center;
+            font-style: italic;
+            white-space: pre-line;
+        }
+
+        .party-emoji {
+            font-size: 3em;
+            text-align: center;
+            margin-bottom: 15px;
+        }
+
+        .copy-btn {
+            margin-top: 20px;
+            background: white;
+            color: #667eea;
+            border: 2px solid #667eea;
+        }
+
+        .copy-btn:hover {
+            background: #667eea;
+            color: white;
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: #4caf50;
+            color: white;
+            padding: 15px 25px;
+            border-radius: 8px;
+            display: none;
+            animation: fadeInOut 2s ease-in-out;
+        }
+
+        @keyframes fadeInOut {
+            0%, 100% { opacity: 0; }
+            10%, 90% { opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎂 Birthday Card Generator</h1>
+        <p class="subtitle">Get funny, personalized birthday messages!</p>
+
+        <form id="cardForm">
+            <div class="form-group">
+                <label for="name">Person's Name:</label>
+                <input type="text" id="name" required placeholder="e.g., Sarah">
+            </div>
+
+            <div class="form-group">
+                <label for="age">Age:</label>
+                <input type="number" id="age" required placeholder="e.g., 25">
+            </div>
+
+            <div class="form-group">
+                <label for="hobby">Hobby/Interest:</label>
+                <input type="text" id="hobby" required placeholder="e.g., gaming, cooking, traveling">
+            </div>
+
+            <button type="submit">🎉 Generate Birthday Message</button>
+        </form>
+
+        <div class="result-card" id="resultCard">
+            <div class="party-emoji">🎉🎂🎈</div>
+            <div class="message" id="message"></div>
+            <button class="copy-btn" onclick="copyMessage()">📋 Copy Message</button>
+        </div>
+    </div>
+
+    <div class="toast" id="toast">Copied to clipboard!</div>
+
+    <script>
+        const funnyTemplates = [
+            (name, age, hobby) => `Happy Birthday ${name}! 🎉
+
+Congrats on turning ${age}! That's ${age} years of perfecting your ${hobby} skills... or at least ${age} years of pretending to know what you're doing! 😄
+
+Remember: You're not getting older, you're just becoming a classic! Like a vintage wine, except you're more likely to whine about your back pain! 🍷
+
+Have an amazing day! 🎂`,
+
+            (name, age, hobby) => `🎈 BREAKING NEWS 🎈
+
+${name} has officially reached Level ${age}! 
+
+After ${age} years of grinding experience points in ${hobby}, you've unlocked new achievements:
+✅ More wisdom (debatable)
+✅ More candles to blow out
+✅ Selective hearing when people ask your age
+
+Happy Birthday, legend! May your ${hobby} adventures continue! 🎮🎂`,
+
+            (name, age, hobby) => `Dear ${name},
+
+Happy ${age}th Birthday! 🎉
+
+I heard you're really into ${hobby}. At ${age}, you're finally old enough to be really good at it... or at least old enough to blame your failures on "experience"! 😂
+
+Fun fact: You've been alive for approximately ${age * 365} days, ${age * 8760} hours, and ${age * 525600} minutes. That's a lot of time spent on ${hobby}!
+
+Hope your special day is as awesome as your ${hobby} collection! 🎂`,
+
+            (name, age, hobby) => `🎂 BIRTHDAY ALERT! 🎂
+
+${name} is now ${age} years young!
+
+Congratulations on another year of:
+• Pretending to understand technology
+• Mastering the art of ${hobby}
+• Successfully avoiding adulting (mostly)
+• Collecting another ring like a tree
+
+May your cake be moist, your presents be plenty, and your ${hobby} time be infinite! 
+
+P.S. - You don't look a day over ${age - 10}! (I'm legally required to say that) 😉`,
+
+            (name, age, hobby) => `Happy Birthday ${name}! 🎉🎊
+
+${age} looks good on you! Almost as good as you look when you're doing ${hobby}!
+
+They say age is just a number... a really big, increasing number that we're all desperately trying to ignore! But hey, at least you can now say you've been practicing ${hobby} for years with the wisdom of ${age}!
+
+Here's to another year of questionable decisions and excellent ${hobby} adventures! 🎂🎈
+
+Stay awesome! (It gets harder after ${age + 5}, so enjoy it while you can!)`,
+
+            (name, age, hobby) => `🎵 Happy Birthday to youuuu! 🎵
+
+${name}, you magnificent ${age}-year-old ${hobby} enthusiast!
+
+At ${age}, you're officially in the "I remember when..." phase of life. "I remember when I first started ${hobby}... I remember when I could stay up past 10pm... I remember when my joints didn't crack every time I stood up..."
+
+But don't worry! ${age} is the new ${age - 10}! (That's what we tell ourselves anyway!)
+
+Wishing you a day full of cake, presents, and zero adulting! 🎂🎁`
+        ];
+
+        document.getElementById('cardForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const name = document.getElementById('name').value;
+            const age = document.getElementById('age').value;
+            const hobby = document.getElementById('hobby').value;
+
+            // Get random template
+            const randomTemplate = funnyTemplates[Math.floor(Math.random() * funnyTemplates.length)];
+            const message = randomTemplate(name, age, hobby);
+
+            // Display result
+            document.getElementById('message').textContent = message;
+            document.getElementById('resultCard').style.display = 'block';
+
+            // Scroll to result
+            document.getElementById('resultCard').scrollIntoView({ behavior: 'smooth' });
+        });
+
+        function copyMessage() {
+            const message = document.getElementById('message').textContent;
+            navigator.clipboard.writeText(message).then(() => {
+                const toast = document.getElementById('toast');
+                toast.style.display = 'block';
+                setTimeout(() => {
+                    toast.style.display = 'none';
+                }, 2000);
+            });
+        }
+    </script>
+</body>
+</html>
