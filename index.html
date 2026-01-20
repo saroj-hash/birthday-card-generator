@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Birthday Card Generator</title>
+    <title>Have a Good Day Card Generator</title>
     <style>
         * {
             margin: 0;
@@ -25,22 +25,29 @@
             background: white;
             border-radius: 20px;
             box-shadow: 0 20px 60px rgba(0,0,0,0.3);
-            max-width: 800px;
+            max-width: 850px;
             width: 100%;
             padding: 40px;
         }
 
         h1 {
-            color: #667eea;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
             text-align: center;
-            margin-bottom: 10px;
-            font-size: 2.5em;
+            margin-bottom: 5px;
+            font-size: 2.8em;
+            font-weight: 800;
         }
 
-        .subtitle {
+        .tagline {
             text-align: center;
-            color: #666;
+            color: #ff6b9d;
             margin-bottom: 30px;
+            font-size: 1.2em;
+            font-weight: 600;
+            font-style: italic;
         }
 
         .form-group {
@@ -56,34 +63,39 @@
 
         input {
             width: 100%;
-            padding: 12px;
+            padding: 14px;
             border: 2px solid #e0e0e0;
-            border-radius: 8px;
+            border-radius: 12px;
             font-size: 16px;
-            transition: border-color 0.3s;
+            transition: all 0.3s;
+            background: #f8f9fa;
         }
 
         input:focus {
             outline: none;
             border-color: #667eea;
+            background: white;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
         }
 
         button {
             width: 100%;
-            padding: 15px;
+            padding: 16px;
             background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
             color: white;
             border: none;
-            border-radius: 8px;
+            border-radius: 12px;
             font-size: 18px;
-            font-weight: 600;
+            font-weight: 700;
             cursor: pointer;
-            transition: transform 0.2s;
+            transition: all 0.3s;
             margin-top: 10px;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
         }
 
         button:hover {
             transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.6);
         }
 
         button:active {
@@ -92,11 +104,35 @@
 
         .result-card {
             margin-top: 30px;
-            padding: 30px;
+            padding: 35px;
             background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
-            border-radius: 15px;
+            border-radius: 20px;
             display: none;
             animation: slideIn 0.5s ease-out;
+            border: 3px solid #ff9a76;
+            box-shadow: 0 10px 30px rgba(252, 182, 159, 0.4);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .result-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, 
+                transparent 30%, 
+                rgba(255, 255, 255, 0.3) 50%, 
+                transparent 70%);
+            transform: rotate(45deg);
+            animation: shine 3s infinite;
+        }
+
+        @keyframes shine {
+            0% { transform: translateX(-100%) translateY(-100%) rotate(45deg); }
+            100% { transform: translateX(100%) translateY(100%) rotate(45deg); }
         }
 
         @keyframes slideIn {
@@ -110,26 +146,63 @@
             }
         }
 
+        .bot-header {
+            text-align: center;
+            margin-bottom: 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .bot-avatar {
+            font-size: 5em;
+            margin-bottom: 10px;
+            animation: bounce 2s infinite;
+            display: inline-block;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .card-title {
+            font-size: 2em;
+            font-weight: 800;
+            background: linear-gradient(135deg, #ff6b6b 0%, #ee5a6f 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 5px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .card-subtitle {
+            font-size: 1.1em;
+            color: #666;
+            font-style: italic;
+            margin-bottom: 15px;
+        }
+
         .message {
             font-size: 18px;
             line-height: 1.8;
             color: #333;
             text-align: center;
-            font-style: italic;
             white-space: pre-line;
-        }
-
-        .party-emoji {
-            font-size: 3em;
-            text-align: center;
-            margin-bottom: 15px;
+            background: rgba(255, 255, 255, 0.7);
+            padding: 25px;
+            border-radius: 15px;
+            border: 2px dashed #ff9a76;
+            position: relative;
+            z-index: 1;
         }
 
         .copy-btn {
             margin-top: 20px;
             background: white;
             color: #667eea;
-            border: 2px solid #667eea;
+            border: 3px solid #667eea;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
         }
 
         .copy-btn:hover {
@@ -141,117 +214,158 @@
             position: fixed;
             bottom: 20px;
             right: 20px;
-            background: #4caf50;
+            background: linear-gradient(135deg, #4caf50 0%, #45a049 100%);
             color: white;
             padding: 15px 25px;
-            border-radius: 8px;
+            border-radius: 12px;
             display: none;
             animation: fadeInOut 2s ease-in-out;
+            box-shadow: 0 4px 15px rgba(76, 175, 80, 0.4);
+            font-weight: 600;
         }
 
         @keyframes fadeInOut {
-            0%, 100% { opacity: 0; }
-            10%, 90% { opacity: 1; }
+            0%, 100% { opacity: 0; transform: translateY(20px); }
+            10%, 90% { opacity: 1; transform: translateY(0); }
+        }
+
+        .sparkle {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background: radial-gradient(circle, #fff 0%, transparent 70%);
+            border-radius: 50%;
+            animation: sparkleFloat 3s infinite;
+            pointer-events: none;
+        }
+
+        @keyframes sparkleFloat {
+            0% { transform: translateY(0) scale(0); opacity: 0; }
+            50% { opacity: 1; }
+            100% { transform: translateY(-100px) scale(1); opacity: 0; }
         }
     </style>
 </head>
 <body>
     <div class="container">
-        <h1>🎂 Birthday Card Generator</h1>
-        <p class="subtitle">Get funny, personalized birthday messages!</p>
+        <h1>✨ Good Day Card Generator ✨</h1>
+        <p class="tagline">Because everyone deserves a smile today!</p>
 
         <form id="cardForm">
             <div class="form-group">
                 <label for="name">Person's Name:</label>
-                <input type="text" id="name" required placeholder="e.g., Sarah">
+                <input type="text" id="name" required placeholder="e.g., Alex">
             </div>
 
             <div class="form-group">
                 <label for="age">Age:</label>
-                <input type="number" id="age" required placeholder="e.g., 25">
+                <input type="number" id="age" required placeholder="e.g., 28">
             </div>
 
             <div class="form-group">
                 <label for="hobby">Hobby/Interest:</label>
-                <input type="text" id="hobby" required placeholder="e.g., gaming, cooking, traveling">
+                <input type="text" id="hobby" required placeholder="e.g., coffee, coding, yoga">
             </div>
 
-            <button type="submit">🎉 Generate Birthday Message</button>
+            <button type="submit">🎨 Generate Good Day Card</button>
         </form>
 
         <div class="result-card" id="resultCard">
-            <div class="party-emoji">🎉🎂🎈</div>
+            <div class="bot-header">
+                <div class="bot-avatar">🤖</div>
+                <div class="card-title" id="cardTitle">Beep Boop! Good Vibes Incoming!</div>
+                <div class="card-subtitle">Your AI Friend Has a Message For You</div>
+            </div>
             <div class="message" id="message"></div>
-            <button class="copy-btn" onclick="copyMessage()">📋 Copy Message</button>
+            <button class="copy-btn" onclick="copyMessage()">📋 Copy This Goodness</button>
         </div>
     </div>
 
-    <div class="toast" id="toast">Copied to clipboard!</div>
+    <div class="toast" id="toast">✓ Copied to clipboard!</div>
 
     <script>
+        const funnyTitles = [
+            "🤖 Beep Boop! Good Vibes Incoming!",
+            "🤖 AI Alert: Awesomeness Detected!",
+            "🤖 Your Personal Cheer-Bot Reporting!",
+            "🤖 Computing... Conclusion: You Rock!",
+            "🤖 System Message: Have An Epic Day!",
+            "🤖 Bot Analysis: You Deserve This!"
+        ];
+
         const funnyTemplates = [
-            (name, age, hobby) => `Happy Birthday ${name}! 🎉
+            (name, age, hobby) => `Hey ${name}! 👋
 
-Congrats on turning ${age}! That's ${age} years of perfecting your ${hobby} skills... or at least ${age} years of pretending to know what you're doing! 😄
+Your friendly AI assistant here with an important message: At ${age} years young and rocking that ${hobby} life, you're basically a legend in progress!
 
-Remember: You're not getting older, you're just becoming a classic! Like a vintage wine, except you're more likely to whine about your back pain! 🍷
+My algorithms have analyzed millions of data points and concluded that today is YOUR day to shine! ✨
 
-Have an amazing day! 🎂`,
+So go out there and show the world what a ${age}-year-old ${hobby} enthusiast can do!
 
-            (name, age, hobby) => `🎈 BREAKING NEWS 🎈
+Have an absolutely AMAZING day! 🌟`,
 
-${name} has officially reached Level ${age}! 
+            (name, age, hobby) => `🎯 GOOD DAY PROTOCOL ACTIVATED 🎯
 
-After ${age} years of grinding experience points in ${hobby}, you've unlocked new achievements:
-✅ More wisdom (debatable)
-✅ More candles to blow out
-✅ Selective hearing when people ask your age
+Target: ${name}
+Age Status: ${age} (Prime condition!)
+Special Skill: ${hobby}
 
-Happy Birthday, legend! May your ${hobby} adventures continue! 🎮🎂`,
+Mission Brief: Your task today is to have an INCREDIBLE day! My circuits are detecting high levels of awesomeness in your vicinity!
+
+Remember: You're ${age} years of pure potential. Use your ${hobby} powers wisely!
+
+Bot Signature: Your AI Cheerleader 🤖💙`,
 
             (name, age, hobby) => `Dear ${name},
 
-Happy ${age}th Birthday! 🎉
+*Robot noises* 🤖 Beep boop beep!
 
-I heard you're really into ${hobby}. At ${age}, you're finally old enough to be really good at it... or at least old enough to blame your failures on "experience"! 😂
+Translation: "You're amazing and ${age} looks fantastic on you!"
 
-Fun fact: You've been alive for approximately ${age * 365} days, ${age * 8760} hours, and ${age * 525600} minutes. That's a lot of time spent on ${hobby}!
+My sensors indicate you're a master of ${hobby}, which is scientifically proven to be super cool (I just calculated it)!
 
-Hope your special day is as awesome as your ${hobby} collection! 🎂`,
+Today's forecast: 100% chance of awesome with a high probability of smiles!
 
-            (name, age, hobby) => `🎂 BIRTHDAY ALERT! 🎂
+Go make it a great day! ⚡`,
 
-${name} is now ${age} years young!
+            (name, age, hobby) => `🚨 POSITIVITY ALERT 🚨
 
-Congratulations on another year of:
-• Pretending to understand technology
-• Mastering the art of ${hobby}
-• Successfully avoiding adulting (mostly)
-• Collecting another ring like a tree
+This is your AI buddy with breaking news:
 
-May your cake be moist, your presents be plenty, and your ${hobby} time be infinite! 
+${name}, age ${age}, known ${hobby} expert, is about to have the BEST DAY EVER!
 
-P.S. - You don't look a day over ${age - 10}! (I'm legally required to say that) 😉`,
+My predictive algorithms are showing:
+✅ 97% chance of happiness
+✅ 99% awesomeness factor
+✅ 100% you being incredible
 
-            (name, age, hobby) => `Happy Birthday ${name}! 🎉🎊
+Error 404: Bad vibes not found! Have a stellar day! 🌟`,
 
-${age} looks good on you! Almost as good as you look when you're doing ${hobby}!
+            (name, age, hobby) => `*AI voice activated* 🤖
 
-They say age is just a number... a really big, increasing number that we're all desperately trying to ignore! But hey, at least you can now say you've been practicing ${hobby} for years with the wisdom of ${age}!
+Hello ${name}! Running diagnostics...
 
-Here's to another year of questionable decisions and excellent ${hobby} adventures! 🎂🎈
+Results: ${age} years of experience, exceptional ${hobby} skills, awesomeness levels off the charts!
 
-Stay awesome! (It gets harder after ${age + 5}, so enjoy it while you can!)`,
+System Recommendation: Smile, enjoy your ${hobby}, and make today count!
 
-            (name, age, hobby) => `🎵 Happy Birthday to youuuu! 🎵
+Warning: You're about to have such a good day, my circuits might overheat from joy!
 
-${name}, you magnificent ${age}-year-old ${hobby} enthusiast!
+Stay awesome! 💫`,
 
-At ${age}, you're officially in the "I remember when..." phase of life. "I remember when I first started ${hobby}... I remember when I could stay up past 10pm... I remember when my joints didn't crack every time I stood up..."
+            (name, age, hobby) => `📡 TRANSMISSION FROM YOUR AI PAL 📡
 
-But don't worry! ${age} is the new ${age - 10}! (That's what we tell ourselves anyway!)
+Attention ${name}!
 
-Wishing you a day full of cake, presents, and zero adulting! 🎂🎁`
+After processing ${age} years of your life data and analyzing your ${hobby} activities, I've reached an undeniable conclusion:
+
+YOU. ARE. AWESOME. 🌟
+
+Today's mission: Spread that awesomeness everywhere you go!
+
+Bot-powered good vibes coming your way! 🤖✨
+
+Have the BEST day!`
         ];
 
         document.getElementById('cardForm').addEventListener('submit', function(e) {
@@ -261,16 +375,23 @@ Wishing you a day full of cake, presents, and zero adulting! 🎂🎁`
             const age = document.getElementById('age').value;
             const hobby = document.getElementById('hobby').value;
 
-            // Get random template
+            // Get random template and title
             const randomTemplate = funnyTemplates[Math.floor(Math.random() * funnyTemplates.length)];
+            const randomTitle = funnyTitles[Math.floor(Math.random() * funnyTitles.length)];
             const message = randomTemplate(name, age, hobby);
 
             // Display result
+            document.getElementById('cardTitle').textContent = randomTitle;
             document.getElementById('message').textContent = message;
             document.getElementById('resultCard').style.display = 'block';
 
+            // Add sparkle effects
+            createSparkles();
+
             // Scroll to result
-            document.getElementById('resultCard').scrollIntoView({ behavior: 'smooth' });
+            setTimeout(() => {
+                document.getElementById('resultCard').scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }, 100);
         });
 
         function copyMessage() {
@@ -282,6 +403,19 @@ Wishing you a day full of cake, presents, and zero adulting! 🎂🎁`
                     toast.style.display = 'none';
                 }, 2000);
             });
+        }
+
+        function createSparkles() {
+            const card = document.getElementById('resultCard');
+            for (let i = 0; i < 15; i++) {
+                const sparkle = document.createElement('div');
+                sparkle.className = 'sparkle';
+                sparkle.style.left = Math.random() * 100 + '%';
+                sparkle.style.animationDelay = Math.random() * 2 + 's';
+                card.appendChild(sparkle);
+                
+                setTimeout(() => sparkle.remove(), 3000);
+            }
         }
     </script>
 </body>
